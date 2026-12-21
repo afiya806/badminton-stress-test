@@ -24,4 +24,5 @@ Stress-test and confidence-calibration study of public badminton shuttlecock tra
 
 ## Current Status
 
-- **2026-12-21**: Repo skeleton created. Dataset audit completed (docs/dataset_audit.md). No datasets downloaded, no models cloned, no experiments run. TrackNet V2 and RacketVision identified as primary tracker evaluation candidates. Doubles analysis blocked — no accessible dataset has both shuttle tracking + doubles footage.
+- **2026-12-21**: Repo skeleton created. Dataset audit completed (docs/dataset_audit.md). TrackNet V2 and RacketVision identified as primary tracker evaluation candidates. Doubles analysis blocked — no accessible dataset has both shuttle tracking + doubles footage.
+- **2026-12-21**: TrackNetV3 baseline set up. Repo cloned to third_party/. Wrapper, eval metrics, and 26 unit tests written and passing. Weights not yet downloaded — pending user approval. Smoke test blocked on weights + data.
