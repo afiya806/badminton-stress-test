@@ -1,0 +1,4 @@
+seed: 42
+experiment_name: default
+data_dir: data
+output_dir: results
