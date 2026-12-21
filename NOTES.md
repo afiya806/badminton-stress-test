@@ -21,6 +21,7 @@ Running log of decisions, failed attempts, and unverified claims.
 - **Pretrained weights**: Google Drive zip (125.6 MB).
   Contains TrackNet_best.pt and InpaintNet_best.pt.
   Source: https://drive.google.com/file/d/1CfzE87a0f6LhBp0kniSl1-89zaLCZ8cA/view?usp=sharing
+  SHA-256: 8DE68D34EA2457E368E22947F1309143D60A6A7F9DDCCD31CD526D4C4571BCC4
   Trained on the Shuttlecock Trajectory Dataset (TrackNetV2 dataset).
 - Architecture: TrackNet (U-Net, seq_len=8, input 288×512) + InpaintNet (1D U-Net for trajectory rectification).
   bg_mode='concat' adds median background as extra channels.
