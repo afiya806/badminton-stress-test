@@ -2,3 +2,6 @@ seed: 42
 experiment_name: default
 data_dir: data
 output_dir: results
+
+# Local path override — not committed, set per-machine
+# dataset_root: D:\datasets\TrackNetV2

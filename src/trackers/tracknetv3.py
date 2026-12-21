@@ -209,7 +209,7 @@ class TrackNetV3Tracker:
             "Frame": [], "X": [], "Y": [], "Visibility": [], "Inpaint_Mask": [],
         }
 
-        num_workers = min(cfg.batch_size, 16)
+        num_workers = 0  # Windows multiprocessing causes MemoryError; safer on all platforms
 
         if cfg.large_video:
             dataset = IterableDataset(
@@ -292,7 +292,7 @@ class TrackNetV3Tracker:
         """Run InpaintNet rectification module — mirrors the second half of predict.py."""
         assert self.inpaintnet is not None
         seq_len = self._inpaintnet_seq_len
-        num_workers = min(cfg.batch_size, 16)
+        num_workers = 0
 
         tracknet_pred_dict["Inpaint_Mask"] = generate_inpaint_mask(
             tracknet_pred_dict, th_h=video_h * 0.05

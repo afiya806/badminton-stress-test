@@ -25,4 +25,5 @@ Stress-test and confidence-calibration study of public badminton shuttlecock tra
 ## Current Status
 
 - **2026-12-21**: Repo skeleton created. Dataset audit completed (docs/dataset_audit.md). TrackNet V2 and RacketVision identified as primary tracker evaluation candidates. Doubles analysis blocked — no accessible dataset has both shuttle tracking + doubles footage.
-- **2026-12-21**: TrackNetV3 baseline set up. Repo cloned to third_party/. Wrapper, eval metrics, and 26 unit tests written and passing. Weights not yet downloaded — pending user approval. Smoke test blocked on weights + data.
+- **2026-12-21**: TrackNetV3 baseline set up. Repo cloned to third_party/. Wrapper, eval metrics, and 26 unit tests written and passing.
+- **2026-12-21**: TrackNetV3 smoke test passed. Rally 1_05_02 (Test/match1): F1=0.9918, accuracy=0.9845 at 10px threshold. Mean distance error 2.41px. CPU-only (0.2 FPS). Venv at D:\badminton\.venv.

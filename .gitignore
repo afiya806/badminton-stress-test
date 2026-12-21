@@ -209,6 +209,7 @@ results/raw/
 *.pt
 *.pth
 *.onnx
+configs/local.yaml
 
 # Visual Studio Code
 #   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore that

@@ -17,6 +17,7 @@ class Config:
     experiment_name: str = "default"
     data_dir: str = "data"
     output_dir: str = "results"
+    dataset_root: str = ""
     extras: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
