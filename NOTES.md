@@ -68,3 +68,21 @@ Running log of decisions, failed attempts, and unverified claims.
   4. Preprocessing/codec differences.
   5. PyTorch version differences (paper used 1.10.0).
 - **Full results**: results/baseline_full_test.md, results/baseline_full_test_per_rally.csv
+
+## 2026-12-27 — Gap investigation (F1 0.9444 vs paper 0.9856)
+
+- **Root cause**: The official test code (`test.py` line 984-986) drops frames outside the
+  "effective trajectory" using `drop_frame.json` (`drop=True`). We evaluate ALL frames.
+  14.4% of frames (1820/12656) are dropped in the official eval.
+- **Drop frames are enriched in FP2**: The model hallucinates shuttle detections in non-play
+  frames (before serve, after point ends). On 3 analyzed rallies, 58 of 59 FP2s in dropped
+  regions were false positives.
+- **Effect on 3-rally subset**: F1 jumps from 0.9658 to 0.9930 with drop frames (exceeds paper).
+- **Labels (corrected vs original)**: negligible (<0.002 F1 difference).
+- **Tolerance resolution**: zero effect (scaling is exactly uniform at 2.5× for 1280×720).
+- **Metric formulas**: identical between our code and official code. No bugs found.
+- **match3/1_05_03 (worst rally, F1=0.66)**: 50% of frames are outside effective trajectory.
+  96 frames before serve (GT invisible), model hallucinates in most of them → 61 FP2.
+- **Conclusion**: The gap is a methodological difference, not a bug. Paper measures tracking
+  during active play; we measure across the entire video. Both valid, different things.
+- **Full analysis**: docs/gap_investigation.md
